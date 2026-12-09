@@ -119,13 +119,11 @@ components:
     DatumFilter:
       type: string
       format: date
-      example: '1964-09-24'
     AdresseerbaarObjectIdentificatieFilter:
       type: string
       pattern: ^(?!0{16})[0-9]{16}$
       description: |
         De identificatiecode van een adresseerbaar object uitgezonderd de standaardwaarde (0000000000000000)
-      example: '0226010000038820'
     Foutbericht:
       type: object
       description: Terugmelding bij een fout. JSON representatie in lijn met [RFC7807](https://tools.ietf.org/html/rfc7807).
@@ -160,7 +158,6 @@ components:
       pattern: ^[0-9]{16}$
       description: |
         De identificatiecode van een adresseerbaar object.
-      example: '0226010000038820'
     Periode:
       type: object
       properties:
@@ -169,17 +166,14 @@ components:
           format: date
           description: |
             De begindatum van de periode.
-          example: '2020-01-01'
         datumTot:
           type: string
           format: date
           description: |
             De einddatum van de periode.
-          example: '2021-01-01'
     Burgerservicenummer:
       type: string
       pattern: ^[0-9]{9}$
-      example: '555555021'
     IndicatieGeheim:
       description: |
         Gegevens over het mogen verstrekken van persoonsgegevens aan derden / maatschappelijke instellingen.
@@ -189,7 +183,6 @@ components:
     GbaDatum:
       type: string
       pattern: ^[0-9]{8}$
-      example: '20180700'
     InOnderzoek:
       type: object
       required:
@@ -199,7 +192,6 @@ components:
         aanduidingGegevensInOnderzoek:
           type: string
           pattern: ^[0-9]{6}$
-          example: '100000'
         datumIngangOnderzoek:
           $ref: '#/components/schemas/GbaDatum'
     Waardetabel:
@@ -208,24 +200,19 @@ components:
         code:
           type: string
           pattern: ^[a-zA-Z0-9 \.]+$
-          example: '6030'
         omschrijving:
           type: string
           pattern: ^[a-zA-Z0-9À-ž \'\.\-\(\),]{1,200}$
-          example: Nederland
     Geslachtsaanduiding:
       allOf:
         - $ref: '#/components/schemas/Waardetabel'
-        - example:
-            code: M
-            omschrijving: man
+        - type: object
     Voornamen:
       description: |
         De verzameling namen voor de geslachtsnaam, gescheiden door spaties.
       type: string
       pattern: ^[a-zA-Z0-9À-ž \.\-\']{1,200}$
       maxLength: 200
-      example: Pieter Jan
     AdellijkeTitelPredicaatSoort:
       type: string
       enum:
@@ -236,24 +223,19 @@ components:
         Wordt gevuld met waarden uit de landelijke tabel 'Adellijke titel/predicaat'. De property soort geeft aan of het een 'predicaat' of een 'titel' is.
       allOf:
         - $ref: '#/components/schemas/Waardetabel'
-        - properties:
+        - type: object
+          properties:
             soort:
               $ref: '#/components/schemas/AdellijkeTitelPredicaatSoort'
-          example:
-            code: JV
-            omschrijving: jonkvrouw
-            soort: predicaat
     Voorvoegsel:
       type: string
       pattern: ^[a-zA-Z \']{1,10}$
       maxLength: 10
-      example: de
     Geslachtsnaam:
       type: string
       pattern: ^[a-zA-Z0-9À-ž \.\-\']{1,200}$
       description: |
         De achternaam van een persoon.
-      example: Vries
     NaamBasis:
       type: object
       properties:
