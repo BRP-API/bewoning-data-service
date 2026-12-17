@@ -4,7 +4,6 @@
 :!features/step_definitions/*.*
 :!specificatie/*.*
 :!src/Brp.Shared.Infrastructure/*.*
-:!src/Serilog.Sinks.PersistentFile/*.*
 :!tests/*.*
 :!cucumber.js
 *
